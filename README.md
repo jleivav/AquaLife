@@ -111,26 +111,26 @@ For more details and troubleshooting, see the [backend guide](backend/README.md)
 ## Project structure
 
 ```text
-src/                      Interfaz React de C1
-  components/             Elementos visuales reutilizables
-  pages/                  Inicio, Simulación y Comunidad
-  data/                   Datos de demostración del frontend
-public/                   Recursos estáticos
+src/                      C1 React frontend
+  components/             Reusable UI components
+  pages/                  Home, Simulation, and Community
+  data/                   Frontend demo data
+public/                   Static assets
 backend/
-  public_api/             Capa pública: HTTP, serializers y errores
-  aggregation/            Capa de agregación: coordinación y composición
-  domain/                 Capa privada: reglas, modelos y persistencia
+  public_api/             Public layer: HTTP, serializers, and errors
+  aggregation/            Aggregation layer: coordination and composition
+  domain/                 Domain layer: rules, models, and persistence
     foro/
     usuarios/
     peces/
     ranking/
     avisos/
-  config/                 Configuración y rutas principales
-  scripts/                Preparación local y comprobación HTTP
-  tests/                  Pruebas automatizadas
-  requirements.txt        Dependencias fijadas del backend
+  config/                 Configuration and main routes
+  scripts/                Local setup and HTTP smoke test
+  tests/                  Automated tests
+  requirements.txt        Pinned backend dependencies
 docs/
-  api/                    Contratos OpenAPI
+  api/                    OpenAPI contracts
 ```
 
 Request flow: **HTTP client → public layer → aggregation layer → domain layer → PostgreSQL**. The aggregation layer is a logical façade in the Django process, not a separate gateway server. Public classes delegate use cases rather than querying the ORM directly.
