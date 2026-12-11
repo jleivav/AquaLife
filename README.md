@@ -1,21 +1,20 @@
 # AquaLife
 
-Para ejecutar la integración de sesión y publicaciones de C3, consulta [Integración HU1](docs/C3_HU1.md). Las instrucciones HTTP Basic de C2 corresponden al estado histórico.
-
-La entrega C3 incluye el [informe](docs/C3_INFORME.md), el [mapeo JWT](docs/C3_MAPEO_JWT.md), el [guion de presentación](docs/C3_GUION_VIDEO.md) y la [verificación de las doce historias](docs/C3_VERIFICACION.md).
-
 Proyecto de **Desarrollo Web y Móvil · Universidad Andrés Bello**, desarrollado por **Joaquín Leiva y Kenneth Qian**.
 
-AquaLife reúne un foro para acuaristas, registros de peces, información de especies, rankings de peceras y notificaciones. El repositorio incluye la interfaz de C1 y el backend persistente de C2.
+AquaLife reúne un foro para acuaristas, registros de peces, información de especies, rankings de peceras y notificaciones.
 
-## Estado de la entrega C2
+## Tecnologías
 
-- **12 historias de usuario implementadas** en el backend.
-- **84 pruebas aprobadas sobre PostgreSQL** en la verificación final previa a la publicación de P8.
-- **8 Pull Requests fusionados**, cuatro por integrante.
-- API REST documentada con **OpenAPI** y organizada en **tres capas**.
+| Área | Herramientas |
+|---|---|
+| Frontend | React, TypeScript, Vite, pnpm, CSS y SVG. |
+| Backend | Python 3.13, Django 5.2.18 y Django REST Framework 3.16.1. |
+| Base de datos | PostgreSQL 17; verificación realizada con PostgreSQL 17.11. |
+| Conexión SQL | psycopg 3.3.6. |
+| Organización | GitHub para código y PR; Taiga para planificación e historias. |
 
-La versión integrada de C2 corresponde al merge [`b0f08a6`](https://github.com/jleivav/AquaLife/commit/b0f08a6). El frontend y el backend se ejecutan por separado: **la interfaz de C1 todavía utiliza datos de demostración locales y no consume la API**.
+Las dependencias del frontend están en [`package.json`](package.json) y las del backend están fijadas en [`backend/requirements.txt`](backend/requirements.txt).
 
 ## Funcionalidades
 
@@ -30,26 +29,29 @@ Las reglas incluyen rechazo de contenido vacío, validación de propiedad de los
 
 La interfaz de C1 conserva las pantallas **Inicio**, **Simulación** y **Comunidad**. Permite navegación, ajuste local de parámetros del acuario, filtros e interacciones comunitarias de demostración. Los gráficos, resultados de simulación y cambios de esa interfaz son ilustrativos; no representan cálculos científicos ni persistencia en el servidor.
 
-## Tecnologías
+### Estado de la entrega C2
 
-| Área | Herramientas |
-|---|---|
-| Frontend | React, TypeScript, Vite, pnpm, CSS y SVG. |
-| Backend | Python 3.13, Django 5.2.18 y Django REST Framework 3.16.1. |
-| Base de datos | PostgreSQL 17; verificación realizada con PostgreSQL 17.11. |
-| Conexión SQL | psycopg 3.3.6. |
-| Organización | GitHub para código y PR; Taiga para planificación e historias. |
+- **12 historias de usuario implementadas** en el backend.
+- **84 pruebas aprobadas sobre PostgreSQL** en la verificación final previa a la publicación de P8.
+- **8 Pull Requests fusionados**, cuatro por integrante.
+- API REST documentada con **OpenAPI** y organizada en **tres capas**.
 
-Las dependencias del frontend están en [`package.json`](package.json) y las del backend están fijadas en [`backend/requirements.txt`](backend/requirements.txt).
+La versión integrada de C2 corresponde al merge [`b0f08a6`](https://github.com/jleivav/AquaLife/commit/b0f08a6). En C2, el frontend y el backend se ejecutaban por separado: **la interfaz de C1 utilizaba datos locales de demostración y no consumía la API**.
 
-## Clonar el repositorio
+## Inicio rápido
+
+Para ejecutar la entrega C3 con sesión JWT y publicaciones integradas, consulta [Integración HU1](docs/C3_HU1.md). La documentación de C3 incluye el [informe](docs/C3_INFORME.md), el [mapeo JWT](docs/C3_MAPEO_JWT.md), el [guion de presentación](docs/C3_GUION_VIDEO.md) y la [verificación de las doce historias](docs/C3_VERIFICACION.md).
+
+Los pasos siguientes de HTTP Basic describen **el estado histórico de C2**, no la autenticación de C3.
+
+### Clonar el repositorio
 
 ```powershell
 git clone https://github.com/jleivav/AquaLife.git
 cd AquaLife
 ```
 
-## Ejecutar el frontend
+### Ejecutar el frontend
 
 Requiere Node.js y pnpm instalados.
 
@@ -66,11 +68,11 @@ Abrir la dirección local que muestra Vite. En PowerShell, si se bloquea `pnpm.p
 | `pnpm build` | Comprobar TypeScript y generar la compilación en `dist/`. |
 | `pnpm preview` | Servir la compilación para una revisión local. |
 
-## Ejecutar el backend
+### Ejecutar el backend
 
 Requiere **Python 3.13** y un servidor **PostgreSQL 17** local en el puerto `5432`. La primera configuración crea la base de desarrollo y las tablas. Los comandos se ejecutan desde la raíz del repositorio.
 
-### Primera instalación en Windows
+#### Primera instalación en Windows
 
 Crear el entorno e instalar las dependencias:
 
@@ -107,7 +109,7 @@ La API queda disponible en `http://127.0.0.1:8000/api/v1/`. `preparar_demo` conf
 
 Estos comandos llaman directamente al Python del entorno y no requieren activar `.venv`. Si `python` muestra `No module named 'django'`, utilizar las rutas completas de los ejemplos anteriores.
 
-### Una instalación ya configurada
+#### Una instalación ya configurada
 
 Con la copia de trabajo limpia, actualizar `main`, aplicar migraciones y ejecutar el servidor. No repetir la instalación de dependencias salvo que cambie `backend/requirements.txt`.
 
@@ -120,26 +122,7 @@ git pull --ff-only origin main
 
 Más detalles y solución de problemas: [guía del backend](backend/README.md).
 
-## Pruebas y comprobaciones
-
-Con PostgreSQL en ejecución y el backend configurado:
-
-```powershell
-& "./.venv/Scripts/python.exe" backend/manage.py test tests --noinput --verbosity 1
-& "./.venv/Scripts/python.exe" backend/manage.py makemigrations --check --dry-run
-```
-
-La suite de la entrega tiene **84 pruebas**. Django utiliza una base temporal `test_aqualife`, que elimina al terminar. Cubre escenarios de aceptación, entradas inválidas, acceso por propietario, paginación, aislamiento de notificaciones, empates, votos concurrentes y rollback. Durante las pruebas, mensajes como `Bad Request`, `Unauthorized`, `Forbidden`, `Not Found` o `Conflict` corresponden a casos de rechazo esperados; el resultado global debe ser `OK`.
-
-Para comprobar publicaciones mediante un servidor HTTP real y una conexión SQL independiente, después de `preparar_demo`:
-
-```powershell
-& "./.venv/Scripts/python.exe" backend/scripts/smoke_http.py
-```
-
-Ese script inicia y detiene su propio servidor y deja una publicación de demostración en la base local. Su alcance es HU1; la suite comprueba el resto del backend.
-
-## Arquitectura y organización
+## Estructura del proyecto
 
 ```text
 src/                      Interfaz React de C1
@@ -165,6 +148,25 @@ docs/
 ```
 
 Recorrido de una solicitud: **cliente HTTP → pública → agregación → privada → PostgreSQL**. La agregación funciona como una fachada lógica dentro de un solo proceso Django; no hay un servidor Gateway separado. Las clases públicas delegan los casos de uso y no acceden directamente al ORM.
+
+## Pruebas y comprobaciones
+
+Con PostgreSQL en ejecución y el backend configurado:
+
+```powershell
+& "./.venv/Scripts/python.exe" backend/manage.py test tests --noinput --verbosity 1
+& "./.venv/Scripts/python.exe" backend/manage.py makemigrations --check --dry-run
+```
+
+La suite de la entrega tiene **84 pruebas**. Django utiliza una base temporal `test_aqualife`, que elimina al terminar. Cubre escenarios de aceptación, entradas inválidas, acceso por propietario, paginación, aislamiento de notificaciones, empates, votos concurrentes y rollback. Durante las pruebas, mensajes como `Bad Request`, `Unauthorized`, `Forbidden`, `Not Found` o `Conflict` corresponden a casos de rechazo esperados; el resultado global debe ser `OK`.
+
+Para comprobar publicaciones mediante un servidor HTTP real y una conexión SQL independiente, después de `preparar_demo`:
+
+```powershell
+& "./.venv/Scripts/python.exe" backend/scripts/smoke_http.py
+```
+
+Ese script inicia y detiene su propio servidor y deja una publicación de demostración en la base local. Su alcance es HU1; la suite comprueba el resto del backend.
 
 ## Contrato de la API
 
@@ -196,8 +198,8 @@ Planificación: [Aqua Life en Taiga](https://tree.taiga.io/project/jleivav-aqua-
 
 ## Alcance y configuración local
 
-- El backend se demuestra por API; la integración con React y JWT queda para una etapa posterior.
-- HTTP Basic está limitado a desarrollo con `DEBUG=true` y conexiones loopback. No es una configuración de despliegue productivo.
+- En C2 el backend se demostraba por API. C3 integra la sesión y las publicaciones con React y JWT, según la [guía de integración](docs/C3_HU1.md).
+- En C2, HTTP Basic estaba limitado a desarrollo con `DEBUG=true` y conexiones loopback. No es una configuración de despliegue productivo.
 - `preparar_demo` incluye una ficha sintética de especie y categorías de ejemplo; no son información biológica verificada.
 - Las notificaciones son internas y consultables por API; no se envían por correo ni push.
 - `.venv`, los archivos `.local` y `.env`, contraseñas y cabeceras de autorización no se incluyen en Git. Cada equipo prepara su propia configuración local.
