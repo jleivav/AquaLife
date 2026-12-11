@@ -1,87 +1,75 @@
 # AquaLife
 
-Proyecto de **Desarrollo Web y Móvil · Universidad Andrés Bello**, desarrollado por **Joaquín Leiva y Kenneth Qian**.
+An aquarium community platform with a discussion forum, fish records, species information, tank rankings, and in-app notifications. Built by **Joaquín Leiva and Kenneth Qian** for the Web and Mobile Development course at Universidad Andrés Bello.
 
-AquaLife reúne un foro para acuaristas, registros de peces, información de especies, rankings de peceras y notificaciones.
+## Tech stack
 
-## Tecnologías
+| Area | Tools |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, pnpm, CSS, and SVG. |
+| Backend | Python 3.13, Django 5.2.18, and Django REST Framework 3.16.1. |
+| Database | PostgreSQL 17 (verified on 17.11), with psycopg 3.3.6. |
+| Project coordination | GitHub pull requests and Taiga. |
 
-| Área | Herramientas |
-|---|---|
-| Frontend | React, TypeScript, Vite, pnpm, CSS y SVG. |
-| Backend | Python 3.13, Django 5.2.18 y Django REST Framework 3.16.1. |
-| Base de datos | PostgreSQL 17; verificación realizada con PostgreSQL 17.11. |
-| Conexión SQL | psycopg 3.3.6. |
-| Organización | GitHub para código y PR; Taiga para planificación e historias. |
+See [`package.json`](package.json) and [`backend/requirements.txt`](backend/requirements.txt) for the dependencies.
 
-Las dependencias del frontend están en [`package.json`](package.json) y las del backend están fijadas en [`backend/requirements.txt`](backend/requirements.txt).
+## Features
 
-## Funcionalidades
+| Module | Backend features in C2 |
+| --- | --- |
+| Forum · HU1–HU3 | Create posts and comments; search post content without case sensitivity. |
+| Fish · HU4–HU6 | Register fish, look up species, and edit your own fish records. |
+| Ranking · HU7–HU9 | Register tanks, enter them by category, vote, and view rankings with ties. |
+| Notifications · HU10–HU12 | Receive replies and ranking-change alerts with per-user preferences. |
 
-| Módulo | Backend C2 |
-|---|---|
-| Foro · HU1–HU3 | Crear publicaciones, comentar y buscar publicaciones por contenido sin distinguir mayúsculas. |
-| Peces · HU4–HU6 | Registrar peces propios, consultar especies y editar nombre o especie de un pez propio. |
-| Ranking · HU7–HU9 | Registrar peceras, inscribirlas por categoría, votar y consultar posiciones con empates. |
-| Notificaciones · HU10–HU12 | Avisos internos por respuestas y cambios de posición, con preferencias por usuario. |
+The backend rejects empty content, enforces ownership, and prevents self-votes and duplicate votes. Transactions keep updates and notifications consistent; ranking updates use a category lock to handle concurrent changes.
 
-Las reglas incluyen rechazo de contenido vacío, validación de propiedad de los datos y protección contra votos propios o repetidos. Las transacciones mantienen consistentes las operaciones y sus avisos; el ranking bloquea la categoría durante las modificaciones concurrentes.
+The original C1 interface includes home, simulation, and community views. Its local simulation and demo data are illustrative, not scientific calculations or persisted records. The C3 integration connects the forum and session flow to the backend.
 
-La interfaz de C1 conserva las pantallas **Inicio**, **Simulación** y **Comunidad**. Permite navegación, ajuste local de parámetros del acuario, filtros e interacciones comunitarias de demostración. Los gráficos, resultados de simulación y cambios de esa interfaz son ilustrativos; no representan cálculos científicos ni persistencia en el servidor.
+## Quick start
 
-### Estado de la entrega C2
+### Current integrated setup (C3)
 
-- **12 historias de usuario implementadas** en el backend.
-- **84 pruebas aprobadas sobre PostgreSQL** en la verificación final previa a la publicación de P8.
-- **8 Pull Requests fusionados**, cuatro por integrante.
-- API REST documentada con **OpenAPI** y organizada en **tres capas**.
+Follow the [C3 session and posts guide](docs/C3_HU1.md) to run React and Django together with PostgreSQL. It covers JWT authentication and persistent forum posts.
 
-La versión integrada de C2 corresponde al merge [`b0f08a6`](https://github.com/jleivav/AquaLife/commit/b0f08a6). En C2, el frontend y el backend se ejecutaban por separado: **la interfaz de C1 utilizaba datos locales de demostración y no consumía la API**.
+C3 reference material: [report](docs/C3_INFORME.md), [JWT mapping](docs/C3_MAPEO_JWT.md), [presentation script](docs/C3_GUION_VIDEO.md), and [verification for the twelve user stories](docs/C3_VERIFICACION.md).
 
-## Inicio rápido
-
-Para ejecutar la entrega C3 con sesión JWT y publicaciones integradas, consulta [Integración HU1](docs/C3_HU1.md). La documentación de C3 incluye el [informe](docs/C3_INFORME.md), el [mapeo JWT](docs/C3_MAPEO_JWT.md), el [guion de presentación](docs/C3_GUION_VIDEO.md) y la [verificación de las doce historias](docs/C3_VERIFICACION.md).
-
-Los pasos siguientes de HTTP Basic describen **el estado histórico de C2**, no la autenticación de C3.
-
-### Clonar el repositorio
+### Clone the repository
 
 ```powershell
 git clone https://github.com/jleivav/AquaLife.git
 cd AquaLife
 ```
 
-### Ejecutar el frontend
+### Run the frontend
 
-Requiere Node.js y pnpm instalados.
+Install Node.js and pnpm, then run:
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Abrir la dirección local que muestra Vite. En PowerShell, si se bloquea `pnpm.ps1`, utilizar `pnpm.cmd install` y `pnpm.cmd dev`.
+Open the local address printed by Vite. If PowerShell blocks `pnpm.ps1`, use `pnpm.cmd install` and `pnpm.cmd dev`.
 
-| Comando | Función |
-|---|---|
-| `pnpm lint` | Revisar el código del frontend. |
-| `pnpm build` | Comprobar TypeScript y generar la compilación en `dist/`. |
-| `pnpm preview` | Servir la compilación para una revisión local. |
+| Command | Purpose |
+| --- | --- |
+| `pnpm lint` | Lint the frontend. |
+| `pnpm build` | Check TypeScript and build into `dist/`. |
+| `pnpm preview` | Serve the build locally. |
 
-### Ejecutar el backend
+### Run the historical C2 backend
 
-Requiere **Python 3.13** y un servidor **PostgreSQL 17** local en el puerto `5432`. La primera configuración crea la base de desarrollo y las tablas. Los comandos se ejecutan desde la raíz del repositorio.
+The following standalone backend workflow documents the **C2 milestone** and its local HTTP Basic configuration. For the current JWT setup, use the C3 guide above. C2 requires Python 3.13 and local PostgreSQL 17 on port `5432`. Run the commands from the repository root.
 
-#### Primera instalación en Windows
-
-Crear el entorno e instalar las dependencias:
+Create a virtual environment and install dependencies in Windows PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
 & "./.venv/Scripts/python.exe" -m pip install -r backend/requirements.txt
 ```
 
-Preparar PostgreSQL con la contraseña elegida para el usuario `postgres` durante su instalación. Se ingresa en la ventana de credenciales:
+Enter your PostgreSQL administrator password in the credential prompt to initialize the development database:
 
 ```powershell
 $adminAqua = Get-Credential -UserName postgres -Message "Contraseña de PostgreSQL"
@@ -95,9 +83,9 @@ finally {
 }
 ```
 
-El preparador configura exclusivamente la base `aqualife` y el rol `aqualife_dev`. Guarda la configuración privada en `.aqualife-backend.local`. El rol tiene permiso `CREATEDB` para que Django pueda crear y eliminar la base temporal de pruebas.
+The bootstrapper configures only the `aqualife` database and `aqualife_dev` role. It stores local configuration in `.aqualife-backend.local`. The role has `CREATEDB` so that Django can create and remove a temporary test database.
 
-Aplicar migraciones, preparar los datos de demostración y levantar la API:
+Apply migrations, seed demo data, and start the API:
 
 ```powershell
 & "./.venv/Scripts/python.exe" backend/manage.py migrate --noinput
@@ -105,13 +93,11 @@ Aplicar migraciones, preparar los datos de demostración y levantar la API:
 & "./.venv/Scripts/python.exe" backend/manage.py runserver 127.0.0.1:8000
 ```
 
-La API queda disponible en `http://127.0.0.1:8000/api/v1/`. `preparar_demo` configura las cuentas locales `joaquin_demo` y `kenneth_demo`; sus claves se guardan en `.aqualife-demo.local`. Las operaciones requieren autenticación **HTTP Basic local**.
+The API is available at `http://127.0.0.1:8000/api/v1/`. The seed command creates the local demo accounts `joaquin_demo` and `kenneth_demo`, with passwords stored in `.aqualife-demo.local`. In C2, API calls used local HTTP Basic.
 
-Estos comandos llaman directamente al Python del entorno y no requieren activar `.venv`. Si `python` muestra `No module named 'django'`, utilizar las rutas completas de los ejemplos anteriores.
+These commands call the virtual environment's Python directly. If you get `No module named 'django'`, use the full executable path shown above.
 
-#### Una instalación ya configurada
-
-Con la copia de trabajo limpia, actualizar `main`, aplicar migraciones y ejecutar el servidor. No repetir la instalación de dependencias salvo que cambie `backend/requirements.txt`.
+For an existing C2 setup, use a clean working tree. Reinstall dependencies only when `backend/requirements.txt` changes:
 
 ```powershell
 git switch main
@@ -120,9 +106,9 @@ git pull --ff-only origin main
 & "./.venv/Scripts/python.exe" backend/manage.py runserver 127.0.0.1:8000
 ```
 
-Más detalles y solución de problemas: [guía del backend](backend/README.md).
+For more details and troubleshooting, see the [backend guide](backend/README.md).
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 src/                      Interfaz React de C1
@@ -147,59 +133,58 @@ docs/
   api/                    Contratos OpenAPI
 ```
 
-Recorrido de una solicitud: **cliente HTTP → pública → agregación → privada → PostgreSQL**. La agregación funciona como una fachada lógica dentro de un solo proceso Django; no hay un servidor Gateway separado. Las clases públicas delegan los casos de uso y no acceden directamente al ORM.
+Request flow: **HTTP client → public layer → aggregation layer → domain layer → PostgreSQL**. The aggregation layer is a logical façade in the Django process, not a separate gateway server. Public classes delegate use cases rather than querying the ORM directly.
 
-## Pruebas y comprobaciones
+## Tests
 
-Con PostgreSQL en ejecución y el backend configurado:
+With PostgreSQL running and the backend configured:
 
 ```powershell
 & "./.venv/Scripts/python.exe" backend/manage.py test tests --noinput --verbosity 1
 & "./.venv/Scripts/python.exe" backend/manage.py makemigrations --check --dry-run
 ```
 
-La suite de la entrega tiene **84 pruebas**. Django utiliza una base temporal `test_aqualife`, que elimina al terminar. Cubre escenarios de aceptación, entradas inválidas, acceso por propietario, paginación, aislamiento de notificaciones, empates, votos concurrentes y rollback. Durante las pruebas, mensajes como `Bad Request`, `Unauthorized`, `Forbidden`, `Not Found` o `Conflict` corresponden a casos de rechazo esperados; el resultado global debe ser `OK`.
+The C2 milestone passed **84 tests** against PostgreSQL. Django creates and removes the temporary `test_aqualife` database. Tests cover happy paths, invalid input, ownership, pagination, notification isolation, tied rankings, concurrent votes, and rollbacks. Messages such as `Bad Request`, `Unauthorized`, `Forbidden`, `Not Found`, or `Conflict` can be expected rejection cases; look for an overall `OK`.
 
-Para comprobar publicaciones mediante un servidor HTTP real y una conexión SQL independiente, después de `preparar_demo`:
+For a real HTTP server and a separate SQL connection, run the C2 smoke test after `preparar_demo`:
 
 ```powershell
 & "./.venv/Scripts/python.exe" backend/scripts/smoke_http.py
 ```
 
-Ese script inicia y detiene su propio servidor y deja una publicación de demostración en la base local. Su alcance es HU1; la suite comprueba el resto del backend.
+The script starts and stops its own server and leaves a demo post in the local database. It covers HU1; the main suite covers the other backend features.
 
-## Contrato de la API
+## API reference
 
-Contrato conjunto: [`docs/api/c2.openapi.json`](docs/api/c2.openapi.json). Contiene **15 rutas y 21 operaciones**. Todas usan el prefijo `/api/v1`.
+The historical [C2 OpenAPI contract](docs/api/c2.openapi.json) documents **15 routes and 21 operations** under `/api/v1`.
 
-| Recurso | Operaciones principales |
-|---|---|
-| `/publicaciones` y `/publicaciones/{id}` | Crear, listar, buscar por `tema` y consultar detalle. |
-| `/publicaciones/{publicacion_id}/comentarios` | Crear y listar comentarios; consultar detalle por `comentario_id`. |
-| `/especies` y `/especies/{id}` | Buscar y consultar fichas de especies. |
-| `/peces` y `/peces/{id}` | Crear, listar, consultar y editar peces propios. |
-| `/peceras` y `/categorias` | Crear y listar peceras propias; consultar categorías. |
-| `/inscripciones` y `/inscripciones/{id}/votos` | Inscribir peceras y registrar votos. |
-| `/ranking` | Consultar posiciones con el parámetro `categoria`, por ejemplo `/ranking?categoria=1`. |
-| `/preferencias-notificaciones` y `/notificaciones` | Consultar o editar preferencias; listar avisos del usuario. |
+| Resource | Main operations |
+| --- | --- |
+| `/publicaciones`, `/publicaciones/{id}` | Create, list, search by `tema`, or fetch a post. |
+| `/publicaciones/{publicacion_id}/comentarios` | Create or list comments; fetch a comment by `comentario_id`. |
+| `/especies`, `/especies/{id}` | Search and view species records. |
+| `/peces`, `/peces/{id}` | Create, list, view, or edit your own fish. |
+| `/peceras`, `/categorias` | Create and list your own tanks or view categories. |
+| `/inscripciones`, `/inscripciones/{id}/votos` | Enter tanks in a category and cast votes. |
+| `/ranking` | View rankings; for example, `/ranking?categoria=1`. |
+| `/preferencias-notificaciones`, `/notificaciones` | View or update notification preferences and list alerts. |
 
-Los contratos especifican cuerpos JSON, parámetros, respuestas y errores de cada operación. Las fichas `C2_P*_REVISION.md` y `C2_P*_TRASPASO.md` de `docs/` registran el alcance de cada incremento.
+The API contract covers request bodies, parameters, responses, and errors. The `C2_P*_REVISION.md` and `C2_P*_TRASPASO.md` files under `docs/` record each increment.
 
-## Aportes de la entrega C2
+## Team contributions
 
-| Integrante | Historias | Pull Requests fusionados |
-|---|---|---|
-| Joaquín Leiva | HU1, HU3, HU6 y HU8 | [#19](https://github.com/jleivav/AquaLife/pull/19), [#20](https://github.com/jleivav/AquaLife/pull/20), [#22](https://github.com/jleivav/AquaLife/pull/22), [#24](https://github.com/jleivav/AquaLife/pull/24). |
-| Kenneth Qian | HU2, HU4, HU5, HU7, HU9 y HU10–HU12 | [#21](https://github.com/jleivav/AquaLife/pull/21), [#23](https://github.com/jleivav/AquaLife/pull/23), [#25](https://github.com/jleivav/AquaLife/pull/25), [#26](https://github.com/jleivav/AquaLife/pull/26). |
+The integrated C2 milestone corresponds to merge [`b0f08a6`](https://github.com/jleivav/AquaLife/commit/b0f08a6): 12 implemented user stories, 84 passing tests, and eight merged pull requests.
 
-**Contador C2: Joaquín 4/4, Kenneth 4/4; grupo 8/8 PR creados y fusionados.** Estos totales corresponden a los ocho bloques de implementación de C2.
+| Contributor | User stories | Merged C2 pull requests |
+| --- | --- | --- |
+| Joaquín Leiva | HU1, HU3, HU6, HU8 | [#19](https://github.com/jleivav/AquaLife/pull/19), [#20](https://github.com/jleivav/AquaLife/pull/20), [#22](https://github.com/jleivav/AquaLife/pull/22), [#24](https://github.com/jleivav/AquaLife/pull/24) |
+| Kenneth Qian | HU2, HU4, HU5, HU7, HU9, HU10–HU12 | [#21](https://github.com/jleivav/AquaLife/pull/21), [#23](https://github.com/jleivav/AquaLife/pull/23), [#25](https://github.com/jleivav/AquaLife/pull/25), [#26](https://github.com/jleivav/AquaLife/pull/26) |
 
-Planificación: [Aqua Life en Taiga](https://tree.taiga.io/project/jleivav-aqua-life/timeline).
+Each contributor merged four of the eight C2 implementation blocks. See [project planning on Taiga](https://tree.taiga.io/project/jleivav-aqua-life/timeline).
 
-## Alcance y configuración local
+## Scope and local configuration
 
-- En C2 el backend se demostraba por API. C3 integra la sesión y las publicaciones con React y JWT, según la [guía de integración](docs/C3_HU1.md).
-- En C2, HTTP Basic estaba limitado a desarrollo con `DEBUG=true` y conexiones loopback. No es una configuración de despliegue productivo.
-- `preparar_demo` incluye una ficha sintética de especie y categorías de ejemplo; no son información biológica verificada.
-- Las notificaciones son internas y consultables por API; no se envían por correo ni push.
-- `.venv`, los archivos `.local` y `.env`, contraseñas y cabeceras de autorización no se incluyen en Git. Cada equipo prepara su propia configuración local.
+- The historical C2 HTTP Basic setup was limited to development with `DEBUG=true` and loopback connections. It is not a production deployment configuration.
+- The demo command seeds synthetic species and categories, not verified biological data.
+- Notifications are available in the app and API; there is no email or push delivery.
+- Keep `.venv`, local configuration, `.env`, passwords, and authorization headers out of Git.
